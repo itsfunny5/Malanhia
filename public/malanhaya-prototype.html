@@ -651,6 +651,10 @@
     display: block;
   }
 
+  .contents {
+    display: contents;
+  }
+
   .flex {
     display: flex;
   }
@@ -2574,7 +2578,23 @@
   </head>
   <body>
     <div id="root"></div>
-  <script>// \0rolldown/runtime.js
+  <noscript><div style="padding:24px;text-align:center;font-family:Tahoma,sans-serif;direction:rtl">يرجى تفعيل JavaScript لتشغيل النسخة التجريبية لمنصة مالانهاية للرياضيات.</div></noscript>
+<script>
+window.__mlhShowError = function(msg) {
+  var root = document.getElementById('root');
+  if (!root || root.childNodes.length > 0) return;
+  root.innerHTML = '<div style="max-width:520px;margin:60px auto;padding:20px;border:1px solid #dce5de;border-radius:16px;background:#fff;color:#10241b;font-family:Tahoma,sans-serif;direction:rtl;line-height:1.8">' +
+    '<h2 style="margin:0 0 8px;color:#b0332a;font-size:18px">تعذّر تشغيل الصفحة في هذا المتصفح</h2>' +
+    '<p style="margin:0 0 10px;font-size:14px">السبب التقني:</p>' +
+    '<pre style="margin:0;padding:10px;border-radius:8px;background:#f6f8f6;font-size:12px;direction:ltr;overflow:auto;white-space:pre-wrap"></pre>' +
+    '</div>';
+  var pre = root.querySelector('pre');
+  if (pre) pre.textContent = String(msg || 'خطأ غير معروف');
+};
+window.addEventListener('error', function(e) { window.__mlhShowError(e.message || e.error); });
+window.addEventListener('unhandledrejection', function(e) { window.__mlhShowError(e.reason); });
+</script>
+<script>// \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23086,5 +23106,5 @@ function App() {
 // src/main.tsx
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(App, {}));
 </script>
-  </body>
+</body>
 </html>
