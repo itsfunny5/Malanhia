@@ -103,6 +103,73 @@
   letter-spacing: 0.01em;
 }
 
+/* Stage 4: Scoped unified KaTeX 0.19.1 RTL/LTR & mobile-safe rules (zero impact on existing UI) */
+.math-rich-text {
+  unicode-bidi: plaintext;
+  overflow-wrap: break-word;
+}
+
+.math-katex-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline: 0.18em;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.math-katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.45rem;
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.math-katex-framed {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hair);
+  border-radius: 0.875rem;
+  padding: 0.85rem 1rem;
+}
+
+.math-katex-error {
+  direction: ltr;
+  unicode-bidi: isolate;
+  background-color: var(--bad-soft);
+  color: var(--bad);
+  border-radius: 0.5rem;
+  padding: 0.12rem 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+.katex {
+  font-size: 1.06em;
+}
+
+.katex-display {
+  margin: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.2rem;
+}
+
+/* Ensure Arabic text inside KaTeX \text{...} flows RTL with platform Arabic font */
+.katex .text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-sans);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

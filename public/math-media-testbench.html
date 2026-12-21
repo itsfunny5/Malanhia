@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مختبر اختبار المعادلات والصور (معزول) — عيّنات g7t2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./testbench-katex/katex.min.css" />
+  <style>
+    :root {
+      --bg: #f6f8f6; --surface: #ffffff; --subtle: #edf2ee; --ink: #10241b;
+      --muted: #50665b; --border: #dce5de; --brand: #0d4430; --gold: #a97a1f;
+      --ok: #146c38; --ok-bg: #e6f4ea; --bad: #b0332a; --bad-bg: #faeae8;
+    }
+    html.dark {
+      --bg: #0b1611; --surface: #12231b; --subtle: #182e24; --ink: #e8f0eb;
+      --muted: #98b0a3; --border: #233c30; --brand: #dfb353; --gold: #dfb353;
+      --ok: #65d292; --ok-bg: #132c1e; --bad: #f28b82; --bad-bg: #311a18;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75; overflow-x: hidden;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 15px; color: var(--brand); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      min-height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink);
+      font: inherit; font-size: 12px; font-weight: 600;
+    }
+    .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    html.dark .btn.active { color: #0f2119; }
+    .viewport-shell { margin: 0 auto; transition: max-width 200ms ease; padding: 18px 16px 60px; max-width: 1180px; }
+    .viewport-shell.vp-mobile { max-width: 390px; border-inline: 1px dashed var(--gold); background: var(--bg); }
+    .viewport-shell.vp-tablet { max-width: 768px; border-inline: 1px dashed var(--gold); background: var(--bg); }
+    .banner {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .banner h1 { margin: 0 0 6px; font-size: 20px; }
+    .banner p { margin: 0; font-size: 13px; color: var(--muted); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 22px; font-weight: 700; color: var(--brand); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    h2 { font-size: 18px; margin: 28px 0 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px; overflow: hidden;
+    }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .ok-label { color: var(--ok); font-weight: 700; }
+    .bad-label { color: var(--bad); font-weight: 700; }
+    .q-text { font-size: 15px; overflow-x: auto; padding-bottom: 4px; }
+    .math-run { display: inline-block; vertical-align: middle; margin: 0 2px; max-width: 100%; overflow-x: auto; }
+    .math-err { background: var(--bad-bg); color: var(--bad); padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+    /* Crucial RTL rule for Arabic text inside KaTeX \text{} */
+    .katex .text { direction: rtl; unicode-bidi: isolate; font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+    .opt {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px;
+      background: var(--subtle); border: 1px solid var(--border); font-size: 14px; overflow-x: auto;
+    }
+    .opt-ok { background: var(--ok-bg); border-color: var(--ok); }
+    .opt-key { font-weight: 700; color: var(--brand); flex-shrink: 0; }
+    .sol { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); overflow-x: auto; }
+    .note { margin-top: 10px; font-size: 12px; background: var(--bad-bg); color: var(--bad); padding: 8px 10px; border-radius: 10px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .ar-row { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+    .svg-frame {
+      margin: 12px auto; max-width: 380px; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .svg-frame img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .svg-frame figcaption { font-size: 11px; color: #50665b; margin-top: 6px; }
+    .svg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .svg-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .svg-stage { background: #ffffff; padding: 10px; display: flex; align-items: center; justify-content: center; min-height: 145px; }
+    .svg-stage img { max-width: 100%; height: auto; max-height: 200px; display: block; }
+    .svg-card figcaption { padding: 10px 12px; border-top: 1px solid var(--border); font-size: 12px; }
+    .svg-title { font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
+    .svg-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .zoom-btn { margin-top: 8px; min-height: 32px; width: 100%; border-radius: 8px; border: 1px solid var(--border); background: var(--subtle); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .playground textarea { width: 100%; min-height: 82px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); padding: 10px 12px; font: inherit; font-size: 14px; }
+    .pg-out { margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--subtle); font-size: 16px; overflow-x: auto; min-height: 52px; }
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-inner { background: #ffffff; border-radius: 16px; padding: 16px; max-width: 92vw; max-height: 90vh; overflow: auto; text-align: center; color: #10241b; }
+    .modal-inner img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filters input { flex: 1; min-width: 180px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">مختبر المعادلات (KaTeX) والصور (SVG) — معزول تماماً</div>
+    <div class="toolbar">
+      <button type="button" class="btn active" data-vp="desktop">كمبيوتر</button>
+      <button type="button" class="btn" data-vp="tablet">تابلت (768px)</button>
+      <button type="button" class="btn" data-vp="mobile">هاتف (390px)</button>
+      <button type="button" class="btn" id="themeBtn">الوضع الداكن</button>
+    </div>
+  </header>
+
+  <main class="viewport-shell" id="shell">
+    <section class="banner">
+      <h1>اختبار عارض المعادلات الرياضية وصور g7t2 (بدون دمج في التطبيق)</h1>
+      <p>هذه الصفحة مستقلة تماماً وتستخدم عيّنات حقيقية من مخرجات Dry-Run الخاصة بـ <strong>g7t2</strong>. لم يُعدَّل أي ملف داخل <code>src/</code> أو <code>localStorage</code> أو Supabase.</p>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="lbl">إجمالي تعبيرات LaTeX المختبرة</div><div class="val">7,433</div></div>
+      <div class="kpi"><div class="lbl">نجاح KaTeX قبل التطبيع</div><div class="val">7,431 / 7,433</div></div>
+      <div class="kpi"><div class="lbl">نجاح KaTeX بعد التطبيع</div><div class="val">7,433 / 7,433</div></div>
+      <div class="kpi"><div class="lbl">صور SVG المفحوصة</div><div class="val">47 / 47</div></div>
+      <div class="kpi"><div class="lbl">حجم خطوط KaTeX (woff2)</div><div class="val">254 ك.ب</div></div>
+    </section>
+
+    <h2>1) معالجة الخطأ المكتشف في السؤال <code>w14q22</code> (\\ المزدوجة)</h2>
+    
+    <div class="compare-grid">
+      <div class="card">
+        <div class="meta bad-label">قبل التطبيع (بدون معالجة \\) — يفشل في KaTeX</div>
+        <div class="q-text">تنصيف 60° ثم تنصيف أحد النصفين: النصف 30° وربع الزاوية 15° فتكون <span class="math-err" dir="ltr" title="KaTeX parse error: Got function '\\' with no arguments as superscript at position 22: …e ABF=30+15=45^\̲\̲circ">⚠️ \\angle ABF=30+15=45^\\circ</span> و <span class="math-err" dir="ltr" title="KaTeX parse error: Got function '\\' with no arguments as superscript at position 16: \\angle CBF=15^\̲\̲circ">⚠️ \\angle CBF=15^\\circ</span> والنسبة 3 : 1</div>
+      </div>
+      <div class="card">
+        <div class="meta ok-label">بعد التطبيع (<code>\\cmd → \cmd</code>) — يعمل 100%</div>
+        <div class="q-text">تنصيف 60° ثم تنصيف أحد النصفين: النصف 30° وربع الزاوية 15° فتكون <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>F</mi><mo>=</mo><mn>30</mn><mo>+</mo><mn>15</mn><mo>=</mo><msup><mn>45</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\angle ABF=30+15=45^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6922em;"></span><span class="mord">∠</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord">4</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span> و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>C</mi><mi>B</mi><mi>F</mi><mo>=</mo><msup><mn>15</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\angle CBF=15^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6922em;"></span><span class="mord">∠</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord">1</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span> والنسبة 3 : 1</div>
+      </div>
+    </div>
+  
+
+    <h2>2) عيّنات حقيقية من أسئلة <code>g7t2</code> (كسور، جذور، معادلات طويلة، صورة، RTL)</h2>
+    
+      <article class="card">
+        <div class="meta"><span>w7e4</span> · <span>w7</span> · <span>الجذر التكعيبي</span> · <span>ص 23 مقالي 3 (4)</span></div>
+        <div class="q-text">اختصر: <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>25</mn><mn>16</mn></mfrac></mstyle></msqrt><mo>×</mo><msup><mrow><mo fence="true">(</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mo>−</mo><mn>3</mn></mrow><mn>5</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>×</mo><msup><mrow><mo fence="true">(</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mn>3</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt{\dfrac{25}{16}}\times\left(\dfrac{-3}{5}\right)^2\times\left(\dfrac{-2}{3}\right)^0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.8373em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6027em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">25</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.5627em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8373em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.604em;vertical-align:-0.95em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.654em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.604em;vertical-align:-0.95em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.654em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span></span></span></span></span></div>
+        
+        <div class="opts"><div class="opt "><span class="opt-key">أ</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>9</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{9}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></div><div class="opt "><span class="opt-key">ب</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{3}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></div><div class="opt opt-ok"><span class="opt-key">ج</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>9</mn><mn>20</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{9}{20}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></div><div class="opt "><span class="opt-key">د</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>5</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{5}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></div></div>
+        <div class="sol"><strong>الحل:</strong> <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>5</mn><mn>4</mn></mfrac></mstyle><mo>×</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>9</mn><mn>25</mn></mfrac></mstyle><mo>×</mo><mn>1</mn><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>9</mn><mn>20</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac54\times\dfrac{9}{25}\times1=\dfrac{9}{20}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">25</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+        
+      </article>
+    
+      <article class="card">
+        <div class="meta"><span>w5b8</span> · <span>w5</span> · <span>الأس الصفري والأس السالب</span> · <span>ص 7 تمرين 1 س8</span></div>
+        <div class="q-text">أي مما يأتي هو المعكوس الجمعي للعدد <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4^{-3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span> ؟</div>
+        
+        <div class="opts"><div class="opt "><span class="opt-key">أ</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">(-4)^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></div><div class="opt opt-ok"><span class="opt-key">ب</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(-4)^{-3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></span></div><div class="opt "><span class="opt-key">ج</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">4^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></div><div class="opt "><span class="opt-key">د</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4^{-3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></span></div></div>
+        <div class="sol"><strong>الحل:</strong> المعكوس الجمعي للعدد <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>64</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">4^{-3}=\dfrac{1}{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">64</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> هو <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>64</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">-\dfrac{1}{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">64</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> ، و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac></mstyle><mo>=</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>64</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">(-4)^{-3}=\dfrac{1}{(-4)^3}=-\dfrac{1}{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">64</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+        <div class="note"><strong>تنبيه مراجعة (status: pending):</strong> الخيارات المكتوبة في الكتاب مقروءة من صورة؛ الاختيار (ب) هو المعكوس الجمعي لأن (−4)^(−3) = −1/64. راجعها.</div>
+      </article>
+    
+      <article class="card">
+        <div class="meta"><span>w9q14</span> · <span>w9</span> · <span>تطبيقات هندسية (مساحة ومحيط)</span> · <span>ص 39 مقالي 6 (1)</span></div>
+        <div class="q-text">مستطيلان متجاوران ارتفاعهما <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> وعرضاهما <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span></span></span></span></span> و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> . ما مساحة الجزء المظلل (المستطيلين معًا)؟</div>
+        <figure class="svg-frame"><img src="./testbench-g7t2-assets/f_two.svg" alt="f_two" loading="lazy" /><figcaption>f_two · 0 0 320 150 · 1.4 ك.ب</figcaption></figure>
+        <div class="opts"><div class="opt opt-ok"><span class="opt-key">أ</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2x^2+xy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></span></div><div class="opt "><span class="opt-key">ب</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">2x^2+y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></span></div><div class="opt "><span class="opt-key">ج</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2x+xy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></span></div><div class="opt "><span class="opt-key">د</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">2x^2y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></span></div></div>
+        <div class="sol"><strong>الحل:</strong> <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x(2x+y)=2x^2+xy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div>
+        <div class="note"><strong>تنبيه مراجعة (status: pending):</strong> الشكل مرسوم بالكود من الصورة.</div>
+      </article>
+    
+      <article class="card">
+        <div class="meta"><span>w14q22</span> · <span>w14</span> · <span>تنصيف زاوية وقطعة مستقيمة</span> · <span>ص 82 مقالي 8</span></div>
+        <div class="q-text">رُسمت زاوية قياسها 60° ثم نُصّفت ثم نُصّف أحد نصفيها. إذا كانت <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">\angle ABF</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6922em;"></span><span class="mord">∠</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></span> هي الزاوية المكونة من النصف الأول وربع الزاوية، فما النسبة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>m</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>F</mi><mo stretchy="false">)</mo></mrow><mrow><mi>m</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∠</mi><mi>C</mi><mi>B</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{m(\angle ABF)}{m(\angle CBF)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mopen">(</span><span class="mord">∠</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mopen">(</span><span class="mord">∠</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> ؟</div>
+        
+        <div class="opts"><div class="opt "><span class="opt-key">أ</span><span>2 : 1</span></div><div class="opt "><span class="opt-key">ب</span><span>1 : 1</span></div><div class="opt "><span class="opt-key">ج</span><span>4 : 1</span></div><div class="opt opt-ok"><span class="opt-key">د</span><span>3 : 1</span></div></div>
+        <div class="sol"><strong>الحل:</strong> تنصيف 60° ثم تنصيف أحد النصفين: النصف 30° وربع الزاوية 15° فتكون <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>F</mi><mo>=</mo><mn>30</mn><mo>+</mo><mn>15</mn><mo>=</mo><msup><mn>45</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\angle ABF=30+15=45^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6922em;"></span><span class="mord">∠</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord">4</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span> و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>C</mi><mi>B</mi><mi>F</mi><mo>=</mo><msup><mn>15</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\angle CBF=15^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6922em;"></span><span class="mord">∠</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord">1</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span> والنسبة 3 : 1</div>
+        <div class="note"><strong>تنبيه مراجعة (status: pending):</strong> نص الكتاب (ص 82 مقالي 8) غير واضح في تحديد الزاويتين؛ هذا سؤال مشتق ويحتاج مراجعة.</div>
+      </article>
+    
+      <article class="card">
+        <div class="meta"><span>w7a3</span> · <span>w7</span> · <span>الجذر التكعيبي</span> · <span>ص 21 تحقق 3</span></div>
+        <div class="q-text">إذا كان <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mn>5</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">a=5^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> فما قيمة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mroot><mi>a</mi><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">\sqrt[3]{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.2397em;"></span><span class="mord sqrt"><span class="katex-root"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6586em;"><span style="top:-2.8363em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size6 size1 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">a</span></span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span></span></span></span></span> ؟</div>
+        
+        <div class="opts"><div class="opt "><span class="opt-key">أ</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span></span></div><div class="opt opt-ok"><span class="opt-key">ب</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span></span></div><div class="opt "><span class="opt-key">ج</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn></mrow><annotation encoding="application/x-tex">25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">25</span></span></span></span></span></span></div><div class="opt "><span class="opt-key">د</span><span><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn></mrow><annotation encoding="application/x-tex">125</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">125</span></span></span></span></span></span></div></div>
+        <div class="sol"><strong>الحل:</strong> <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mroot><msup><mn>5</mn><mn>3</mn></msup><mn>3</mn></mroot><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sqrt[3]{5^3}=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.0849em;"></span><span class="mord sqrt"><span class="katex-root"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8443em;"><span style="top:-3.0221em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size6 size1 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9551em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9151em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0849em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span></div>
+        
+      </article>
+    
+
+    <h2>3) جميع التعبيرات التي تحتوي نصاً عربياً داخل <code>\text{...}</code> (9)</h2>
+    
+      <div class="ar-row">
+        <div class="meta">w11.lessons[2].blocks[3].steps[1].x</div>
+        <div class="q-text scroll-x">القاعدة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mo>×</mo><mtext>المساحة</mtext></mrow><mtext>الارتفاع</mtext></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>48</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>=</mo><mn>16</mn><mo>+</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">=\dfrac{2\times\text{المساحة}}{\text{الارتفاع}}=\dfrac{48x^2+12x^3}{3x^2}=16+4x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">الارتفاع</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">المساحة</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">48</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">12</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal">x</span></span></span></span></span> .</div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w13.examples[0].answer</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>5</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>20</mn><mtext> </mtext><msup><mtext>م</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\frac12\times5\times8=20\ \text{م}^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">20</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">م</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.laws[0].example</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>زوجي</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{زوجي})=\frac36=\frac12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">زوجي</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.laws[1].example</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>ليست خضراء</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.3</mn><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">P(\text{ليست خضراء})=1-0.3=0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">ليست خضراء</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.lessons[0].blocks[7].steps[2].x</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mtext> أو </mtext><mi>G</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>6</mn><mo>+</mo><mn>3</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">P(B\text{ أو }G)=\frac{6+3}{10}=0.9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord text"><span class="mord"> أو </span></span><span class="mord mathnormal">G</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span><span class="mbin mtight">+</span><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9</span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.lessons[0].blocks[7].steps[3].x</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>ليست </mtext><mi>G</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>6</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">P(\text{ليست }G)=\frac{1+6}{10}=0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">ليست </span></span><span class="mord mathnormal">G</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">+</span><span class="mord mtight">6</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.lessons[1].blocks[6].steps[0].x</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>السلة</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>200</mn><mn>1000</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{السلة})=\frac{200}{1000}=\frac15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">السلة</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1000</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">200</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.lessons[1].blocks[6].steps[1].x</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>لا يفضلها</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{لا يفضلها})=1-\frac15=\frac45</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">لا يفضلها</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      </div>
+    
+      <div class="ar-row">
+        <div class="meta">w18.lessons[1].blocks[6].steps[2].x</div>
+        <div class="q-text scroll-x"><span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>القدم</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>450</mn><mn>1000</mn></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>20</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{القدم})=\frac{450}{1000}=\frac9{20}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">القدم</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1000</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">450</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      </div>
+    
+
+    <h2>4) عيّنات من المسائل المقالية الحقيقية</h2>
+    
+      <article class="card">
+        <div class="meta">w8y2 · المتباينات · اختيار بإجابة غير محددة · ص 32 س9</div>
+        <div class="q-text">إذا كان <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x&gt;y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> فإن <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac1x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> ......... <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mi>y</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac1y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+        
+        <div class="sol"><strong>الإجابة المقترحة:</strong> لا تتحدد العلاقة دون معرفة إشارة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> (مثال: <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2,y=-2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span></span> يعطي <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>&gt;</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac12&gt;-\dfrac12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> ، و <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn><mo separator="true">,</mo><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=4,y=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> يعطي <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>&lt;</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac14&lt;\dfrac12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>).</div>
+      </article>
+    
+      <article class="card">
+        <div class="meta">w9y1 · ضرب حد جبري في حد جبري أو مقدار جبري · شكل مظلل · ص 37 حاول بنفسك 5</div>
+        <div class="q-text">شكل على صورة حرف C: ارتفاعه الكلي <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span></span></span></span></span> وعرضه <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3x+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> ، والجزء المقتطع ارتفاعه <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> وعرضه <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> . أوجد مساحة الجزء المظلل بدلالة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div>
+        <figure class="svg-frame"><img src="./testbench-g7t2-assets/f_c1.svg" alt="f_c1" loading="lazy" /><figcaption>f_c1 · 0 0 320 170</figcaption></figure>
+        <div class="sol"><strong>الإجابة المقترحة:</strong> <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2x(3x+1)-x(x+2)=6x^2+2x-x^2-2x=5x^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">5</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+      </article>
+    
+      <article class="card">
+        <div class="meta">w9y2 · ضرب حد جبري في حد جبري أو مقدار جبري · تطبيق · ص 37 مثال 5 (الخزان)</div>
+        <div class="q-text">خزان ارتفاعه <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2x+3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span></span> متر وقاعدته مربعة ضلعها <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> متر. تسرب منه ماء فأصبح ارتفاع الماء <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x+3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span></span> متر. إذا كان حجم الماء المتسرب 27 م³ فما قيمة <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>؟</div>
+        <figure class="svg-frame"><img src="./testbench-g7t2-assets/f_tank.svg" alt="f_tank" loading="lazy" /><figcaption>f_tank · 0 0 330 230</figcaption></figure>
+        <div class="sol"><strong>الإجابة المقترحة:</strong> <span class="math-run" dir="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>27</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^3=27\Rightarrow x=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">27</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span></div>
+      </article>
+    
+
+    <h2>5) مختبر تجريبي حي (اكتب أي معادلة وجرّب RTL)</h2>
+    <section class="card playground">
+      <textarea id="pgInput">احسب قيمة $\sqrt{\dfrac{25}{16}} \times \left(\dfrac{-3}{5}\right)^2 + \sqrt[3]{-8}$ ثم قارن الناتج مع $P(\text{زوجي})=\dfrac{3}{6}=\dfrac{1}{2}$</textarea>
+      <div class="pg-out" id="pgOut"></div>
+    </section>
+
+    <h2>6) اختبار جميع الصور الـ 47 بصيغة SVG</h2>
+    <div class="filters">
+      <input type="search" id="svgSearch" placeholder="ابحث باسم الصورة (مثال: f_c1 أو f_two)..." />
+      <button type="button" class="btn active" data-sf="all">الكل (47)</button>
+      <button type="button" class="btn" data-sf="ar">بها عربي (25)</button>
+      <button type="button" class="btn" data-sf="sym">رموز فقط (22)</button>
+    </div>
+    <div class="svg-grid" id="svgGrid">
+      <figure class="svg-card" data-arabic="0" data-name="f_6b">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_6b.svg" alt="رسم f_6b" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_6b</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 170 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_6b.svg" data-title="f_6b (0 0 320 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_6c">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_6c.svg" alt="رسم f_6c" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_6c</code> · <span>1.5 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 200 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_6c.svg" data-title="f_6c (0 0 340 200)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_6d">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_6d.svg" alt="رسم f_6d" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_6d</code> · <span>1.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 200 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_6d.svg" data-title="f_6d (0 0 340 200)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_c1">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_c1.svg" alt="رسم f_c1" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_c1</code> · <span>1.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 170 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_c1.svg" data-title="f_c1 (0 0 320 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="f_gar">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_gar.svg" alt="رسم f_gar" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_gar</code> · <span>1.6 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 380 190 · نص عربي · مستخدم 2×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_gar.svg" data-title="f_gar (0 0 380 190)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_r3">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_r3.svg" alt="رسم f_r3" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_r3</code> · <span>0.5 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 300 140 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_r3.svg" data-title="f_r3 (0 0 300 140)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_sq">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_sq.svg" alt="رسم f_sq" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_sq</code> · <span>1.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 300 262 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_sq.svg" data-title="f_sq (0 0 300 262)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_t3">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_t3.svg" alt="رسم f_t3" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_t3</code> · <span>0.5 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 160 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_t3.svg" data-title="f_t3 (0 0 320 160)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_t7">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_t7.svg" alt="رسم f_t7" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_t7</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 170 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_t7.svg" data-title="f_t7 (0 0 340 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_tank">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_tank.svg" alt="رسم f_tank" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_tank</code> · <span>1.9 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 230 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_tank.svg" data-title="f_tank (0 0 330 230)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="f_two">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/f_two.svg" alt="رسم f_two" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>f_two</code> · <span>1.4 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 150 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/f_two.svg" data-title="f_two (0 0 320 150)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_3sq">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_3sq.svg" alt="رسم g_3sq" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_3sq</code> · <span>1.6 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 260 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_3sq.svg" data-title="g_3sq (0 0 330 260)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_5a">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_5a.svg" alt="رسم g_5a" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_5a</code> · <span>0.6 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 260 240 · رموز · مستخدم 2×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_5a.svg" data-title="g_5a (0 0 260 240)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_5b">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_5b.svg" alt="رسم g_5b" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_5b</code> · <span>1.1 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 380 210 · رموز · مستخدم 2×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_5b.svg" data-title="g_5b (0 0 380 210)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_AB">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_AB.svg" alt="رسم g_AB" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_AB</code> · <span>5.6 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 320 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_AB.svg" data-title="g_AB (0 0 320 320)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_abef">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_abef.svg" alt="رسم g_abef" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_abef</code> · <span>1.7 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 260 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_abef.svg" data-title="g_abef (0 0 340 260)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_abef2">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_abef2.svg" alt="رسم g_abef2" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_abef2</code> · <span>1.8 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 260 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_abef2.svg" data-title="g_abef2 (0 0 340 260)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_bars">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_bars.svg" alt="رسم g_bars" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_bars</code> · <span>3.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 350 275 · نص عربي · مستخدم 4×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_bars.svg" data-title="g_bars (0 0 350 275)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_c1">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_c1.svg" alt="رسم g_c1" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_c1</code> · <span>7.0 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 308 308 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_c1.svg" data-title="g_c1 (0 0 308 308)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_c2">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_c2.svg" alt="رسم g_c2" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_c2</code> · <span>7.8 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 312 312 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_c2.svg" data-title="g_c2 (0 0 312 312)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_c3">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_c3.svg" alt="رسم g_c3" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_c3</code> · <span>7.0 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 308 308 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_c3.svg" data-title="g_c3 (0 0 308 308)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_cmed">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_cmed.svg" alt="رسم g_cmed" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_cmed</code> · <span>1.4 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 230 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_cmed.svg" data-title="g_cmed (0 0 330 230)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_csas">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_csas.svg" alt="رسم g_csas" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_csas</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 220 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_csas.svg" data-title="g_csas (0 0 330 220)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_ctri">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_ctri.svg" alt="رسم g_ctri" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_ctri</code> · <span>1.4 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 220 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_ctri.svg" data-title="g_ctri (0 0 330 220)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_grid6">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_grid6.svg" alt="رسم g_grid6" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_grid6</code> · <span>5.8 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 294 312 · نص عربي · مستخدم 15×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_grid6.svg" data-title="g_grid6 (0 0 294 312)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_polys">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_polys.svg" alt="رسم g_polys" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_polys</code> · <span>1.9 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 350 215 · رموز · مستخدم 5×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_polys.svg" data-title="g_polys (0 0 350 215)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_pscale">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_pscale.svg" alt="رسم g_pscale" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_pscale</code> · <span>1.9 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 360 135 · نص عربي · مستخدم 2×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_pscale.svg" data-title="g_pscale (0 0 360 135)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_rh1">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_rh1.svg" alt="رسم g_rh1" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_rh1</code> · <span>0.8 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 215 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_rh1.svg" data-title="g_rh1 (0 0 330 215)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_spin5">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_spin5.svg" alt="رسم g_spin5" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_spin5</code> · <span>0.9 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 240 240 · رموز · مستخدم 7×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_spin5.svg" data-title="g_spin5 (0 0 240 240)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_spin8">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_spin8.svg" alt="رسم g_spin8" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_spin8</code> · <span>2.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 240 240 · رموز · مستخدم 5×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_spin8.svg" data-title="g_spin8 (0 0 240 240)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_spin9">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_spin9.svg" alt="رسم g_spin9" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_spin9</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 240 240 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_spin9.svg" data-title="g_spin9 (0 0 240 240)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_sq6">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_sq6.svg" alt="رسم g_sq6" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_sq6</code> · <span>0.7 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 240 220 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_sq6.svg" data-title="g_sq6 (0 0 240 220)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_sqDKO">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_sqDKO.svg" alt="رسم g_sqDKO" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_sqDKO</code> · <span>2.1 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 220 220 · رموز · مستخدم 6×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_sqDKO.svg" data-title="g_sqDKO (0 0 220 220)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="0" data-name="g_sqOAF">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_sqOAF.svg" alt="رسم g_sqOAF" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_sqOAF</code> · <span>2.1 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 220 220 · رموز · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_sqOAF.svg" data-title="g_sqOAF (0 0 220 220)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_stem25">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_stem25.svg" alt="رسم g_stem25" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_stem25</code> · <span>4.1 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 210 · نص عربي · مستخدم 3×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_stem25.svg" data-title="g_stem25 (0 0 340 210)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_stem30">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_stem30.svg" alt="رسم g_stem30" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_stem30</code> · <span>4.6 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 340 210 · نص عربي · مستخدم 3×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_stem30.svg" data-title="g_stem30 (0 0 340 210)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t51">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t51.svg" alt="رسم g_t51" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t51</code> · <span>1.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 218 170 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t51.svg" data-title="g_t51 (0 0 218 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t52">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t52.svg" alt="رسم g_t52" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t52</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 292 122 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t52.svg" data-title="g_t52 (0 0 292 122)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t53">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t53.svg" alt="رسم g_t53" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t53</code> · <span>1.5 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 306 164 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t53.svg" data-title="g_t53 (0 0 306 164)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t61">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t61.svg" alt="رسم g_t61" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t61</code> · <span>1.2 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 290 188 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t61.svg" data-title="g_t61 (0 0 290 188)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t62">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t62.svg" alt="رسم g_t62" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t62</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 320 185 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t62.svg" data-title="g_t62 (0 0 320 185)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t63">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t63.svg" alt="رسم g_t63" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t63</code> · <span>1.4 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 326 224 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t63.svg" data-title="g_t63 (0 0 326 224)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_t7">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_t7.svg" alt="رسم g_t7" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_t7</code> · <span>1.3 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 398 170 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_t7.svg" data-title="g_t7 (0 0 398 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_tr1">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_tr1.svg" alt="رسم g_tr1" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_tr1</code> · <span>0.7 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 300 170 · نص عربي · مستخدم 1×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_tr1.svg" data-title="g_tr1 (0 0 300 170)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_tree_cd">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_tree_cd.svg" alt="رسم g_tree_cd" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_tree_cd</code> · <span>5.9 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 458 · نص عربي · مستخدم 3×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_tree_cd.svg" data-title="g_tree_cd (0 0 330 458)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_tree2">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_tree2.svg" alt="رسم g_tree2" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_tree2</code> · <span>2.7 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 330 186 · نص عربي · مستخدم 12×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_tree2.svg" data-title="g_tree2 (0 0 330 186)">تكبير</button>
+        </figcaption>
+      </figure>
+    
+      <figure class="svg-card" data-arabic="1" data-name="g_treedig">
+        <div class="svg-stage">
+          <img src="./testbench-g7t2-assets/g_treedig.svg" alt="رسم g_treedig" loading="lazy" />
+        </div>
+        <figcaption>
+          <div class="svg-title"><code>g_treedig</code> · <span>6.0 ك.ب</span></div>
+          <div class="svg-sub">viewBox: 0 0 300 440 · نص عربي · مستخدم 3×</div>
+          <button type="button" class="zoom-btn" data-src="./testbench-g7t2-assets/g_treedig.svg" data-title="g_treedig (0 0 300 440)">تكبير</button>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <div class="modal" id="zoomModal" role="dialog" aria-modal="true">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span id="zoomTitle"></span>
+        <button type="button" class="btn" id="zoomClose">إغلاق</button>
+      </div>
+      <img id="zoomImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="./testbench-katex/katex.min.js"></script>
+  <script>
+    (function () {
+      var shell = document.getElementById('shell');
+      var vpBtns = document.querySelectorAll('[data-vp]');
+      vpBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          vpBtns.forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          shell.className = 'viewport-shell ' + (b.dataset.vp === 'mobile' ? 'vp-mobile' : b.dataset.vp === 'tablet' ? 'vp-tablet' : '');
+        });
+      });
+
+      var themeBtn = document.getElementById('themeBtn');
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+      });
+
+      var norm = function (e) { return String(e).replace(/\\\\([a-zA-Z]+)/g, '\\$1'); };
+      var pgInput = document.getElementById('pgInput');
+      var pgOut = document.getElementById('pgOut');
+      var renderPg = function () {
+        if (!window.katex) return;
+        var raw = pgInput.value;
+        pgOut.innerHTML = '';
+        var re = /$([^$]+)$/g;
+        var last = 0, m;
+        while ((m = re.exec(raw)) !== null) {
+          if (m.index > last) pgOut.appendChild(document.createTextNode(raw.slice(last, m.index)));
+          var span = document.createElement('span');
+          span.className = 'math-run';
+          span.setAttribute('dir', 'ltr');
+          try {
+            window.katex.render(norm(m[1]), span, { throwOnError: true, strict: 'ignore', trust: false });
+          } catch (err) {
+            span.className = 'math-err';
+            span.textContent = 'خطأ: ' + m[1];
+          }
+          pgOut.appendChild(span);
+          last = m.index + m[0].length;
+        }
+        if (last < raw.length) pgOut.appendChild(document.createTextNode(raw.slice(last)));
+      };
+      pgInput.addEventListener('input', renderPg);
+      renderPg();
+
+      var modal = document.getElementById('zoomModal');
+      var zoomImg = document.getElementById('zoomImg');
+      var zoomTitle = document.getElementById('zoomTitle');
+      document.querySelectorAll('.zoom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          zoomImg.src = btn.dataset.src;
+          zoomTitle.textContent = btn.dataset.title;
+          modal.classList.add('open');
+        });
+      });
+      document.getElementById('zoomClose').addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+
+      var sf = 'all';
+      var qInput = document.getElementById('svgSearch');
+      var applyFilter = function () {
+        var q = qInput.value.trim().toLowerCase();
+        document.querySelectorAll('.svg-card').forEach(function (card) {
+          var matchType = sf === 'all' || (sf === 'ar' && card.dataset.arabic === '1') || (sf === 'sym' && card.dataset.arabic === '0');
+          var matchName = !q || card.dataset.name.toLowerCase().includes(q);
+          card.style.display = matchType && matchName ? '' : 'none';
+        });
+      };
+      qInput.addEventListener('input', applyFilter);
+      document.querySelectorAll('[data-sf]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-sf]').forEach(function (x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          sf = btn.dataset.sf;
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

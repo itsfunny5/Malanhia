@@ -18,6 +18,23 @@ export type QuizMode = 'practice' | 'exam';
 
 export type QuestionType = 'mcq' | 'fill';
 
+export type QuestionDifficulty = 'أساسي' | 'متوسط' | 'متقدم' | 'غير محدد';
+
+export interface StructuredTable {
+  headers?: string[];
+  rows?: (string | number)[][];
+  [key: string]: unknown;
+}
+
+export interface LegacyMediaRef {
+  key: string;
+  assetPath?: string;
+  mimeType?: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+}
+
 export interface GradeInfo {
   id: string;
   name: string;
@@ -72,19 +89,27 @@ export interface Unit {
   id: string;
   gradeId: string;
   groupTitle: string;
+  groupId?: string;
+  bookLabel?: string;
+  pages?: string;
+  goals?: string[];
   title: string;
   description: string;
   accentColor: string;
   laws: FormulaItem[];
   lessons: Lesson[];
   skills: string[];
+  skillIds?: string[];
+  order?: number;
 }
 
 export interface Question {
   id: string;
   unitId: string;
   gradeId: string;
+  lessonId?: string;
   skill: string;
+  skillId?: string;
   type: QuestionType;
   text: string;
   math?: string;
@@ -93,8 +118,17 @@ export interface Question {
   answerText?: string;
   acceptedAnswers?: string[];
   solution: string;
-  difficulty: 'أساسي' | 'متوسط' | 'متقدم';
+  difficulty: QuestionDifficulty;
   status: 'approved' | 'pending';
+  src?: string;
+  reviewNotes?: string[];
+  imgKeys?: string[];
+  imgRef?: unknown;
+  tbl?: StructuredTable | unknown;
+  converted?: boolean;
+  order?: number;
+  sourceGradeId?: string;
+  sourceGroupId?: string;
 }
 
 export interface QuizSession {
@@ -151,11 +185,23 @@ export interface DeviceRequest {
 export interface EssayItem {
   id: string;
   unitId: string;
+  gradeId?: string;
   unitTitle: string;
   gradeName: string;
   prompt: string;
   math?: string;
   suggestedAnswer: string;
+  skill?: string;
+  skillId?: string;
+  src?: string;
+  kind?: string;
+  status?: 'approved' | 'pending';
+  reviewNotes?: string[];
+  imgKeys?: string[];
+  imgRef?: unknown;
+  tbl?: StructuredTable | unknown;
+  order?: number;
+  sourceGroupId?: string;
 }
 
 export interface PlatformSettings {
