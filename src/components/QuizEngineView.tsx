@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { AttemptRecord, FormulaItem, QuizMode, QuizSession } from '../types';
 import { ConfirmModal, FormulaSheetDrawer, QuestionMapDrawer, ScratchpadDrawer } from './Drawers';
-import { MathExpr } from './MathText';
+import { MathExpr, MathSafeText } from './MathText';
 
 const AR_LETTERS = ['أ', 'ب', 'ج', 'د'];
 
@@ -424,7 +424,9 @@ export const ActiveQuizView: React.FC<ActiveQuizViewProps> = ({
           </div>
         </div>
 
-        <h2 className="text-lg sm:text-xl font-bold leading-relaxed">{q.text}</h2>
+        <h2 className="text-lg sm:text-xl font-bold leading-relaxed">
+          <MathSafeText text={q.text} />
+        </h2>
 
         {q.math && <MathExpr expr={q.math} block />}
 
@@ -560,7 +562,7 @@ export const ActiveQuizView: React.FC<ActiveQuizViewProps> = ({
               </p>
             )}
             <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-ink)' }}>
-              {q.solution}
+              <MathSafeText text={q.solution} />
             </p>
           </div>
         )}
@@ -791,7 +793,9 @@ export const QuizResultView: React.FC<QuizResultViewProps> = ({
                   {ok ? 'إجابة صحيحة' : ans === undefined || ans === '' ? 'متروك' : 'غير صحيحة'}
                 </span>
               </div>
-              <p className="text-sm sm:text-base font-semibold">{q.text}</p>
+              <p className="text-sm sm:text-base font-semibold">
+                <MathSafeText text={q.text} />
+              </p>
               {q.math && <MathExpr expr={q.math} block />}
               <div className="text-xs sm:text-sm space-y-1 pt-1">
                 <div>
@@ -801,7 +805,7 @@ export const QuizResultView: React.FC<QuizResultViewProps> = ({
                   </span>
                 </div>
                 <p className="leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  {q.solution}
+                  <MathSafeText text={q.solution} />
                 </p>
               </div>
             </article>

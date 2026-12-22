@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { MathExpr } from '../MathText';
+import { MathExpr, MathSafeText } from '../MathText';
 import { MathFormula } from './MathFormula';
 import { hasLegacyTokenMath, splitMathSegments } from './latexUtils';
 
@@ -31,7 +31,8 @@ export interface RichMathTextProps {
  * Ready for reuse in lessons, explanations, examples, laws, MCQs, options, solutions, and essays.
  *
  * Plain prose is always rendered as safe React text nodes (never injected as HTML),
- * and every math segment is bidirectionally isolated (`unicode-bidi: isolate`).
+ * bare ordered pairs are automatically isolated LTR, and every math segment is
+ * bidirectionally isolated (`unicode-bidi: isolate`).
  */
 export const RichMathText: React.FC<RichMathTextProps> = ({
   text,
@@ -65,7 +66,7 @@ export const RichMathText: React.FC<RichMathTextProps> = ({
     <Wrapper dir="rtl" className={`math-rich-text ${lineBreakClass} ${className}`}>
       {segments.map((seg, idx) => {
         if (seg.type === 'text') {
-          return <React.Fragment key={idx}>{seg.value}</React.Fragment>;
+          return <MathSafeText key={idx} text={seg.value} />;
         }
         if (seg.type === 'display') {
           return (

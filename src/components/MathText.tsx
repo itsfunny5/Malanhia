@@ -123,6 +123,65 @@ export const MathExpr: React.FC<MathExprProps> = ({ expr, block = false, classNa
   return <span className={`math-expr ${className}`}>{content}</span>;
 };
 
+const PAIR_ATOM = String.raw`[−+\-]?[A-Za-z0-9]+(?:\.[0-9]+)?[′']?`;
+const SINGLE_PAIR = String.raw`(?:\{\s*)?(?:[A-Za-z][′']?)?\(\s*${PAIR_ATOM}\s*[,،]\s*${PAIR_ATOM}\s*\)(?:\s*\})?`;
+const ORDERED_PAIR_RUN_RE = new RegExp(
+  `${SINGLE_PAIR}(?:\\s*(?:→|⇒|->)\\s*${SINGLE_PAIR})*`,
+  'g'
+);
+
+/**
+ * Splits plain Arabic text into prose chunks and LTR-isolated ordered-pair chunks
+ * (e.g. `(4, −3)`, `(−3, 5) → (3, 5)`, `{(5, 3)}`, `A(2,0)`, `(−3 ، 0)`).
+ * Prevents Unicode BiDi from reversing coordinate order inside RTL sentences.
+ */
+export function splitOrderedPairs(input: string): { isPair: boolean; value: string }[] {
+  const source = String(input ?? '');
+  if (!source) return [];
+
+  const parts: { isPair: boolean; value: string }[] = [];
+  let last = 0;
+  ORDERED_PAIR_RUN_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = ORDERED_PAIR_RUN_RE.exec(source)) !== null) {
+    if (match.index > last) {
+      parts.push({ isPair: false, value: source.slice(last, match.index) });
+    }
+    parts.push({ isPair: true, value: match[0] });
+    last = match.index + match[0].length;
+  }
+
+  if (last < source.length) {
+    parts.push({ isPair: false, value: source.slice(last) });
+  }
+  return parts;
+}
+
+/**
+ * Renders Arabic prose while isolating every ordered pair in strict `dir="ltr"`
+ * so coordinates match equation boxes and answer options consistently in the same question.
+ */
+export const MathSafeText: React.FC<{ text: string; className?: string }> = ({
+  text,
+  className = '',
+}) => {
+  const parts = splitOrderedPairs(text);
+  return (
+    <span className={className}>
+      {parts.map((part, idx) =>
+        part.isPair ? (
+          <span key={idx} dir="ltr" className="math-expr">
+            {part.value}
+          </span>
+        ) : (
+          <React.Fragment key={idx}>{part.value}</React.Fragment>
+        )
+      )}
+    </span>
+  );
+};
+
 export const BrandLogoMark: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
   <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
     <rect width="64" height="64" rx="16" fill="#0d4430" />

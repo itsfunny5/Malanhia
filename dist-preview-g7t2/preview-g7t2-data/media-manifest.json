@@ -1,0 +1,625 @@
+[
+  {
+    "key": "f_6b",
+    "assetPath": "assets/f_6b.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1337,
+    "sha256": "2f2fb81916f29bac0f7ae136cfd8c376198f555e7c5366ccfb283ff299e19092",
+    "usedByQuestions": [
+      "w9q15"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_6c",
+    "assetPath": "assets/f_6c.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1569,
+    "sha256": "7eff0bd32da95c2489c06d7eb93106bb3fc02447cbc3e87826d87c61431e6296",
+    "usedByQuestions": [
+      "w9q16"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_6d",
+    "assetPath": "assets/f_6d.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1279,
+    "sha256": "e08ff8cc09596e035ea2e91139a10573cf2e8ff04af6ef8f016d9547c690aa8a",
+    "usedByQuestions": [
+      "w9q17"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_c1",
+    "assetPath": "assets/f_c1.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1273,
+    "sha256": "f1c144fa14a007a181b736b15e154ae1189fc7c2a6efa7c16082b568341d350d",
+    "usedByQuestions": [],
+    "usedByEssays": [
+      "w9y1"
+    ],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_gar",
+    "assetPath": "assets/f_gar.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1645,
+    "sha256": "63412d4bf62d17b33159ed21680c2cd33edb57eecb8c9ea1c27a0af468f281bc",
+    "usedByQuestions": [
+      "w9q21",
+      "w9q22"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_r3",
+    "assetPath": "assets/f_r3.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 533,
+    "sha256": "8287bdb0b55363636f002398288ac4019fddabf566639ab0993393951877b07f",
+    "usedByQuestions": [
+      "w11q48"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_sq",
+    "assetPath": "assets/f_sq.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1254,
+    "sha256": "fb48a60ca270d7a0f406036fb4d22520e4e0b1a41d05de24ed3e1febab8558bf",
+    "usedByQuestions": [
+      "w10q46"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_t3",
+    "assetPath": "assets/f_t3.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 534,
+    "sha256": "62c30b2db4f72326224e379ff7a0563a4709839b7186b8aa22da2e1daf2bb19b",
+    "usedByQuestions": [
+      "w11q47"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_t7",
+    "assetPath": "assets/f_t7.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1309,
+    "sha256": "716ec5b6eaf19d4130b14e11880d932777f0cba267b7e4a348cc2e5b435831b4",
+    "usedByQuestions": [
+      "w9q18"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_tank",
+    "assetPath": "assets/f_tank.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1944,
+    "sha256": "1958efc2a467967993d702c01380fbb24c86e30d401a2af95a4f216c4a4291b2",
+    "usedByQuestions": [],
+    "usedByEssays": [
+      "w9y2"
+    ],
+    "usedByUnits": []
+  },
+  {
+    "key": "f_two",
+    "assetPath": "assets/f_two.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1431,
+    "sha256": "d0f078ff1256ac534df43a3ee3aadf1c00c1fabe428639eeac9b87b266cc62e1",
+    "usedByQuestions": [
+      "w9q14"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_3sq",
+    "assetPath": "assets/g_3sq.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1588,
+    "sha256": "a9aa8d70c24d3c453d66a44591c98285a4597e1eaa02d0641d5ee522275b4040",
+    "usedByQuestions": [
+      "w13q34"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_5a",
+    "assetPath": "assets/g_5a.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 565,
+    "sha256": "7ecde08db27434ba6ddf3944965e862838eda6053dd7fe2228149a7d3bdee544",
+    "usedByQuestions": [
+      "w13q29",
+      "w13q30"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_5b",
+    "assetPath": "assets/g_5b.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1143,
+    "sha256": "6b577c3544840db31699dafc4efcd37ebd8eebd28a4f7c2ea601337c8c881cba",
+    "usedByQuestions": [
+      "w13q31",
+      "w13q32"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_AB",
+    "assetPath": "assets/g_AB.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 5741,
+    "sha256": "367171c9fbb48e48643c15bdd741aa48506fceddef48aab0ec73f21259e1f514",
+    "usedByQuestions": [
+      "w16q22"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_abef",
+    "assetPath": "assets/g_abef.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1758,
+    "sha256": "b74807da5f11ea6c7c507319c65859f26cc113e99995899483bd81f0e7f0920a",
+    "usedByQuestions": [
+      "w13q21"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_abef2",
+    "assetPath": "assets/g_abef2.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1810,
+    "sha256": "cf6926f07713fd6a2aa9c7bc7974b7abf0a2251a4b4dbdab50a9a721e20004a6",
+    "usedByQuestions": [
+      "w13q35"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_bars",
+    "assetPath": "assets/g_bars.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 3425,
+    "sha256": "e26c425ecb93dbe7acc551d2ac5335a57f6f7de6147ac636763f4cc5d47bbc23",
+    "usedByQuestions": [
+      "w18q114",
+      "w18q115",
+      "w18q116",
+      "w18q117"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_c1",
+    "assetPath": "assets/g_c1.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 7137,
+    "sha256": "1d148030970e2271a7139410bb58b621517b15f09cb168282a4b30fa572b237c",
+    "usedByQuestions": [
+      "w16q31"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_c2",
+    "assetPath": "assets/g_c2.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 7992,
+    "sha256": "800561ceaead5066a2425e4a221a88f5e8bae727b13bf932a578e9d588a6bfff",
+    "usedByQuestions": [
+      "w16q32"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_c3",
+    "assetPath": "assets/g_c3.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 7136,
+    "sha256": "703dcff119272d728976d5350c2b623047296ba025b46f4f8cbe7fb585eee68a",
+    "usedByQuestions": [
+      "w16q33"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_cmed",
+    "assetPath": "assets/g_cmed.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1416,
+    "sha256": "9fcad772f565d297ef3feb88408d606470a668f9f779a1d3141ee2303e50bd29",
+    "usedByQuestions": [
+      "w14q51"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_csas",
+    "assetPath": "assets/g_csas.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1334,
+    "sha256": "cc0e7fbfaf661dde4527e9411f7a277e40d0dec0512bff808ecf8acc0e9a1342",
+    "usedByQuestions": [
+      "w14q44"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_ctri",
+    "assetPath": "assets/g_ctri.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1408,
+    "sha256": "e6e1d738a8bf7c36ccad2457e9c56a57e51e5ee1be8c82a5bab845b9ea99e473",
+    "usedByQuestions": [
+      "w14q41"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_grid6",
+    "assetPath": "assets/g_grid6.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 5888,
+    "sha256": "8435a39b7e6780be221b1f8772a9f218e26f04f8b87c834f9486dff294d6c07a",
+    "usedByQuestions": [
+      "w17q51",
+      "w17q52",
+      "w17q53",
+      "w17q54",
+      "w17q55",
+      "w17q56",
+      "w17q57",
+      "w17q58",
+      "w18q43",
+      "w18q44",
+      "w18q45",
+      "w18q46",
+      "w18q47",
+      "w18q48",
+      "w18q82"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_polys",
+    "assetPath": "assets/g_polys.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1898,
+    "sha256": "42db0f81a0a306970fce34c1ebe706ade12a16d25bc6d5c9cad126c5a24ae0bd",
+    "usedByQuestions": [
+      "w18q88",
+      "w18q89",
+      "w18q90",
+      "w18q91",
+      "w18q92"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_pscale",
+    "assetPath": "assets/g_pscale.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1926,
+    "sha256": "ddc9272ab706b5d3460d30c9366374064ae42b058efb582d470631d5acfaba7e",
+    "usedByQuestions": [
+      "w18q133",
+      "w18q134"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_rh1",
+    "assetPath": "assets/g_rh1.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 843,
+    "sha256": "b293dcafecc109239c94147624a561275e7c9a84170470a094ff88e4a1db673b",
+    "usedByQuestions": [
+      "w13q23"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_spin5",
+    "assetPath": "assets/g_spin5.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 879,
+    "sha256": "a5a2f331acbb65c3338043d38c9e050664ff976eca8d3956d731e60462039e8c",
+    "usedByQuestions": [
+      "w18q101",
+      "w18q102",
+      "w18q103",
+      "w18q104",
+      "w18q105",
+      "w18q106",
+      "w18q107"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_spin8",
+    "assetPath": "assets/g_spin8.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2207,
+    "sha256": "cc5364d0e1a9dcc681681755091b0a5afacb1de4f8cda09f8d782d3a95a89cfe",
+    "usedByQuestions": [
+      "w18q83",
+      "w18q84",
+      "w18q85",
+      "w18q86",
+      "w18q87"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_spin9",
+    "assetPath": "assets/g_spin9.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1332,
+    "sha256": "0e34c6a088adefbe0699421f5054758954f8ed0fb4866a6e740d0a44d509fc5e",
+    "usedByQuestions": [
+      "w18a13"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_sq6",
+    "assetPath": "assets/g_sq6.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 752,
+    "sha256": "aa2a9637634568543b3eb90df2e4825028a51db45ee2eba0535d212cd2df530d",
+    "usedByQuestions": [
+      "w13q25"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_sqDKO",
+    "assetPath": "assets/g_sqDKO.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2169,
+    "sha256": "18fcf4d57e9f5aaa8b73bd76825eb6611e88c940a07cdf64a65e6e25dad6aea5",
+    "usedByQuestions": [
+      "w16q26",
+      "w16q27",
+      "w16q28",
+      "w16q29",
+      "w16q30",
+      "w16a4"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_sqOAF",
+    "assetPath": "assets/g_sqOAF.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2171,
+    "sha256": "0e29ec26a3e6a9e08b6dacfd6fc5c5623f1fdd585ff2105575ae055eb0fd42e6",
+    "usedByQuestions": [
+      "w16a3"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_stem25",
+    "assetPath": "assets/g_stem25.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 4169,
+    "sha256": "3f90b588b307f4d3f89207b8183b5c9b8ade5710ec850fa1852f511820a826a4",
+    "usedByQuestions": [
+      "w18q118",
+      "w18q119",
+      "w18q120"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_stem30",
+    "assetPath": "assets/g_stem30.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 4761,
+    "sha256": "f9796855922fa7224cffa60b332b797e7074a395169cacdd079c207990fd1276",
+    "usedByQuestions": [
+      "w18q121",
+      "w18q122",
+      "w18q123"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t51",
+    "assetPath": "assets/g_t51.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1197,
+    "sha256": "f6121d09eccb92603f37bcf647668991ef67c9cc49e88262a820c9583afb3028",
+    "usedByQuestions": [
+      "w13q12"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t52",
+    "assetPath": "assets/g_t52.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1285,
+    "sha256": "234d43ed46d23715468203ff146a0f3e778ff83dd784cdb155987bc61f6540f1",
+    "usedByQuestions": [
+      "w13q13"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t53",
+    "assetPath": "assets/g_t53.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1494,
+    "sha256": "11816ba1803cab666286b85db51c93064c18f4a093621cb56676832b29281c93",
+    "usedByQuestions": [
+      "w13q14"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t61",
+    "assetPath": "assets/g_t61.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1203,
+    "sha256": "85f5f18f5e677d63edfe4203abc3c245de16b9941f4747c18ab4f99bc7bbbdb5",
+    "usedByQuestions": [
+      "w13q10"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t62",
+    "assetPath": "assets/g_t62.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1361,
+    "sha256": "07e936f791817e98a62448a9ac46dbb6f986d4df5d521fc648a09a9029f4c45d",
+    "usedByQuestions": [
+      "w13q09"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t63",
+    "assetPath": "assets/g_t63.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1409,
+    "sha256": "b2e98fa92e7ba2a28d94ca93d28ec7f08ca2443c9226396ed307fd65d0b28eb4",
+    "usedByQuestions": [
+      "w13q11"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_t7",
+    "assetPath": "assets/g_t7.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1300,
+    "sha256": "910a227317cb7578e760c501bdcfbc558c4ff04cf1642b7e5c4e400c1bf74b1a",
+    "usedByQuestions": [
+      "w13q22"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_tr1",
+    "assetPath": "assets/g_tr1.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 755,
+    "sha256": "e14838929f8cb38aac4902cd50c6b4a0ebd7985fc4c64a0f60c85bae7afe1198",
+    "usedByQuestions": [
+      "w13q24"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_tree_cd",
+    "assetPath": "assets/g_tree_cd.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6002,
+    "sha256": "823c37ac6ba14c60ffa625851122ecbcb022b8909c3b45b3ae5337e2fd0dd162",
+    "usedByQuestions": [
+      "w17q48",
+      "w17q49",
+      "w17q50"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_tree2",
+    "assetPath": "assets/g_tree2.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2749,
+    "sha256": "fa36b3a5cb3020b92303b034f9521993130a56eb5c330bc2549497247c4b4ba2",
+    "usedByQuestions": [
+      "w17q41",
+      "w17q42",
+      "w17q43",
+      "w17q44",
+      "w17q45",
+      "w17q46",
+      "w17q47",
+      "w18q35",
+      "w18q36",
+      "w18q37",
+      "w18q38",
+      "w18q39"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  },
+  {
+    "key": "g_treedig",
+    "assetPath": "assets/g_treedig.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6184,
+    "sha256": "1bfa1e3e1bdb58441c2488d0ac4934897a9bb04c88693b4297518caff0c0a76b",
+    "usedByQuestions": [
+      "w17q68",
+      "w17q69",
+      "w17q70"
+    ],
+    "usedByEssays": [],
+    "usedByUnits": []
+  }
+]

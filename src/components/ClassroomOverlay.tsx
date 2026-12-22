@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Lesson, Unit } from '../types';
 import { InteractiveReflectionLab } from './InteractiveReflectionLab';
-import { MathExpr } from './MathText';
+import { MathExpr, MathSafeText } from './MathText';
 
 interface ClassroomOverlayProps {
   open: boolean;
@@ -86,7 +86,11 @@ export const ClassroomOverlay: React.FC<ClassroomOverlayProps> = ({
             <InteractiveReflectionLab />
           ) : (
             <div className="space-y-4">
-              {b.body && <p className="leading-relaxed">{b.body}</p>}
+              {b.body && (
+                <p className="leading-relaxed">
+                  <MathSafeText text={b.body} />
+                </p>
+              )}
               {b.math && <MathExpr expr={b.math} block />}
               {b.steps && (
                 <ol className="space-y-2.5 pt-2">
@@ -98,7 +102,9 @@ export const ClassroomOverlay: React.FC<ClassroomOverlayProps> = ({
                       >
                         {si + 1}
                       </span>
-                      <span>{st}</span>
+                      <span>
+                        <MathSafeText text={st} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -118,7 +124,7 @@ export const ClassroomOverlay: React.FC<ClassroomOverlayProps> = ({
               <MathExpr expr={law.formula} block />
               {law.note && (
                 <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                  {law.note}
+                  <MathSafeText text={law.note} />
                 </p>
               )}
             </div>

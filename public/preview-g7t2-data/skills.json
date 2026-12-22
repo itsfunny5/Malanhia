@@ -1,0 +1,346 @@
+[
+  {
+    "id": "w5s1",
+    "unitId": "w5",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "مفهوم القوة والأس والقيمة العددية",
+    "order": 1
+  },
+  {
+    "id": "w5s2",
+    "unitId": "w5",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "ضرب وقسمة القوى المتشابهة الأساس",
+    "order": 2
+  },
+  {
+    "id": "w5s3",
+    "unitId": "w5",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "الأس الصفري والأس السالب",
+    "order": 3
+  },
+  {
+    "id": "w6s1",
+    "unitId": "w6",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "تحديد الصيغة العلمية وكتابة الأعداد بها",
+    "order": 4
+  },
+  {
+    "id": "w6s2",
+    "unitId": "w6",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "التحويل من الصيغة العلمية وإيجاد الأس المجهول",
+    "order": 5
+  },
+  {
+    "id": "w6s3",
+    "unitId": "w6",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "العمليات على الصيغة العلمية",
+    "order": 6
+  },
+  {
+    "id": "w7s1",
+    "unitId": "w7",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "الجذر التربيعي والتبسيط",
+    "order": 7
+  },
+  {
+    "id": "w7s2",
+    "unitId": "w7",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "حل المعادلات التربيعية وتطبيقات المربع",
+    "order": 8
+  },
+  {
+    "id": "w7s3",
+    "unitId": "w7",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "الجذر التكعيبي",
+    "order": 9
+  },
+  {
+    "id": "w7s4",
+    "unitId": "w7",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u1",
+    "name": "حل المعادلات التكعيبية وتطبيقات المكعب",
+    "order": 10
+  },
+  {
+    "id": "w8s1",
+    "unitId": "w8",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "تكوين المتباينة من موقف والتعرف على الحل",
+    "order": 11
+  },
+  {
+    "id": "w8s2",
+    "unitId": "w8",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "خواص التباين",
+    "order": 12
+  },
+  {
+    "id": "w8s3",
+    "unitId": "w8",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "حل متباينة من الدرجة الأولى في ℕ و ℤ و ℚ",
+    "order": 13
+  },
+  {
+    "id": "w9s1",
+    "unitId": "w9",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "ضرب حد جبري في حد جبري",
+    "order": 14
+  },
+  {
+    "id": "w9s2",
+    "unitId": "w9",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "ضرب حد جبري في مقدار جبري والاختصار",
+    "order": 15
+  },
+  {
+    "id": "w9s3",
+    "unitId": "w9",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "تطبيقات هندسية (مساحة ومحيط)",
+    "order": 16
+  },
+  {
+    "id": "w10s1",
+    "unitId": "w10",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "ضرب مقدارين ذوي حدين (التوزيع والنظر)",
+    "order": 17
+  },
+  {
+    "id": "w10s2",
+    "unitId": "w10",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "مفكوك المربع والمجموع × الفرق",
+    "order": 18
+  },
+  {
+    "id": "w10s3",
+    "unitId": "w10",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "ضرب مقدار ذي حدين في مقدار أكثر من حدين وتطبيقات",
+    "order": 19
+  },
+  {
+    "id": "w11s1",
+    "unitId": "w11",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "قسمة حد جبري على حد جبري",
+    "order": 20
+  },
+  {
+    "id": "w11s2",
+    "unitId": "w11",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "قسمة مقدار جبري على حد جبري",
+    "order": 21
+  },
+  {
+    "id": "w11s3",
+    "unitId": "w11",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "تطبيقات على المساحة والأبعاد",
+    "order": 22
+  },
+  {
+    "id": "w12s1",
+    "unitId": "w12",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "القسمة الطويلة لمقدار على ذي حدين",
+    "order": 23
+  },
+  {
+    "id": "w12s2",
+    "unitId": "w12",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "إيجاد العامل الآخر والقيمة المجهولة",
+    "order": 24
+  },
+  {
+    "id": "w12s3",
+    "unitId": "w12",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u2",
+    "name": "الاختصار والقسمة على مقدار عكس الإشارة",
+    "order": 25
+  },
+  {
+    "id": "w13s1",
+    "unitId": "w13",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "مساحة المعين والمربع بمعلومية القطر",
+    "order": 26
+  },
+  {
+    "id": "w13s2",
+    "unitId": "w13",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "مساحة شبه المنحرف والقاعدة المتوسطة",
+    "order": 27
+  },
+  {
+    "id": "w13s3",
+    "unitId": "w13",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "إيجاد مجهول ومسائل مركبة على المساحة",
+    "order": 28
+  },
+  {
+    "id": "w14s1",
+    "unitId": "w14",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "تنصيف زاوية وقطعة مستقيمة",
+    "order": 29
+  },
+  {
+    "id": "w14s2",
+    "unitId": "w14",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "رسم المثلث بمعلومية أضلاعه",
+    "order": 30
+  },
+  {
+    "id": "w14s3",
+    "unitId": "w14",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "رسم المثلث بمعلومية زوايا وأضلاع وتصنيفه",
+    "order": 31
+  },
+  {
+    "id": "w15s1",
+    "unitId": "w15",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "الانعكاس في محوري الإحداثيات",
+    "order": 32
+  },
+  {
+    "id": "w15s2",
+    "unitId": "w15",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "الانتقال في المستوى الإحداثي",
+    "order": 33
+  },
+  {
+    "id": "w15s3",
+    "unitId": "w15",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "الدوران حول نقطة الأصل وخواص التحويلات",
+    "order": 34
+  },
+  {
+    "id": "w16s1",
+    "unitId": "w16",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "تركيب الانعكاسات",
+    "order": 35
+  },
+  {
+    "id": "w16s2",
+    "unitId": "w16",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "تركيب الانتقالات والدورانات",
+    "order": 36
+  },
+  {
+    "id": "w16s3",
+    "unitId": "w16",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u3",
+    "name": "تحويلات الأشكال وإيجاد تحويل مكافئ",
+    "order": 37
+  },
+  {
+    "id": "w17s1",
+    "unitId": "w17",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "تمييز التجربة العشوائية وكتابة فضاء العينة",
+    "order": 38
+  },
+  {
+    "id": "w17s2",
+    "unitId": "w17",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "عدد عناصر فضاء العينة",
+    "order": 39
+  },
+  {
+    "id": "w17s3",
+    "unitId": "w17",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "كتابة الأحداث وتصنيفها",
+    "order": 40
+  },
+  {
+    "id": "w18s1",
+    "unitId": "w18",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "حساب الاحتمال النظري في الأمثلة المعروفة",
+    "order": 41
+  },
+  {
+    "id": "w18s2",
+    "unitId": "w18",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "خواص الاحتمال والحدث المتمم",
+    "order": 42
+  },
+  {
+    "id": "w18s3",
+    "unitId": "w18",
+    "gradeId": "g7t2",
+    "sourceGroupId": "g7t2_u4",
+    "name": "الاحتمال التجريبي من الجداول والتمثيلات",
+    "order": 43
+  }
+]

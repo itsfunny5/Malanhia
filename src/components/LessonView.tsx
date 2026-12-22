@@ -14,7 +14,7 @@ import { EssayItem, Lesson, LessonAttachment, Question, Unit } from '../types';
 import { ClassroomOverlay } from './ClassroomOverlay';
 import { FormulaSheetDrawer, ScratchpadDrawer } from './Drawers';
 import { InteractiveReflectionLab } from './InteractiveReflectionLab';
-import { MathExpr } from './MathText';
+import { MathExpr, MathSafeText } from './MathText';
 
 interface LessonViewProps {
   unit: Unit;
@@ -78,7 +78,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
         <div className="text-xs font-semibold" style={{ color: 'var(--accent-gold)' }}>
           تحقّق سريع
         </div>
-        <p className="text-base font-semibold leading-relaxed">{prompt}</p>
+        <p className="text-base font-semibold leading-relaxed">
+          <MathSafeText text={prompt} />
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {options.map((opt, oi) => {
             const chosen = picked === oi;
@@ -121,7 +123,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
             <div className="font-bold mb-1" style={{ color: isRight ? 'var(--ok)' : 'var(--bad)' }}>
               {isRight ? 'إجابة صحيحة — ممتاز!' : 'ليست الإجابة الصحيحة، لنراجع السبب:'}
             </div>
-            <p>{explanation}</p>
+            <p>
+              <MathSafeText text={explanation} />
+            </p>
           </div>
         )}
       </div>
@@ -324,7 +328,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                         <div className="text-xs font-semibold" style={{ color: 'var(--accent-gold)' }}>
                           مسألة {idx + 1}
                         </div>
-                        <p className="text-sm sm:text-base font-semibold leading-relaxed">{es.prompt}</p>
+                        <p className="text-sm sm:text-base font-semibold leading-relaxed">
+                          <MathSafeText text={es.prompt} />
+                        </p>
                         {es.math && <MathExpr expr={es.math} block />}
                         <button
                           type="button"
@@ -346,7 +352,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                             style={{ backgroundColor: 'var(--ok-soft)', color: 'var(--text-ink)' }}
                           >
                             <span className="font-bold" style={{ color: 'var(--ok)' }}>الحل المقترح: </span>
-                            {es.suggestedAnswer}
+                            <MathSafeText text={es.suggestedAnswer} />
                           </div>
                         )}
                       </article>
@@ -466,7 +472,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
                         {block.body && (
                           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-ink)' }}>
-                            {block.body}
+                            <MathSafeText text={block.body} />
                           </p>
                         )}
 
@@ -489,7 +495,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                                     >
                                       {si + 1}
                                     </span>
-                                    <span>{step}</span>
+                                    <span>
+                                      <MathSafeText text={step} />
+                                    </span>
                                   </li>
                                 ))}
                               </ol>
