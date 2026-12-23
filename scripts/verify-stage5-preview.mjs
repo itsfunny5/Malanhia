@@ -40,8 +40,8 @@ for (const f of jsonFiles) {
 }
 const srcSvgs = fs.readdirSync(path.join(root, 'migration/g7t2/assets')).filter((x) => x.endsWith('.svg'));
 const pubSvgs = fs.readdirSync(path.join(root, 'public/preview-g7t2-assets')).filter((x) => x.endsWith('.svg'));
-assert.equal(srcSvgs.length, 47);
-assert.equal(pubSvgs.length, 47);
+assert.equal(srcSvgs.length, 62);
+assert.equal(pubSvgs.length, 62);
 for (const svg of srcSvgs) {
   assert.equal(
     sha(path.join(root, 'migration/g7t2/assets', svg)),

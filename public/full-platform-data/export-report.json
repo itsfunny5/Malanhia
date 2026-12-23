@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-23T04:29:49.892Z",
+  "totals": {
+    "grades": 7,
+    "groups": 21,
+    "units": 70,
+    "lessons": 175,
+    "laws": 450,
+    "examples": 289,
+    "models": 280,
+    "skills": 295,
+    "questions": 4359,
+    "questionsApproved": 3758,
+    "questionsPending": 601,
+    "questionsWithTbl": 86,
+    "questionsWithImg": 442,
+    "essays": 368,
+    "essaysApproved": 231,
+    "essaysPending": 137,
+    "essaysWithTbl": 9,
+    "essaysWithImg": 34,
+    "fileBytes": 3740569,
+    "mediaAssets": 277,
+    "svgAssets": 213,
+    "jpegAssets": 64,
+    "totalAssetBytes": 1651146
+  },
+  "gradeReports": [
+    {
+      "id": "g7",
+      "name": "الصف الأول الإعدادي – الترم الأول",
+      "counts": {
+        "groups": 1,
+        "units": 4,
+        "lessons": 0,
+        "laws": 34,
+        "examples": 23,
+        "models": 16,
+        "skills": 19,
+        "questions": 118,
+        "questionsApproved": 70,
+        "questionsPending": 48,
+        "questionsWithTbl": 13,
+        "questionsWithImg": 19,
+        "essays": 11,
+        "essaysApproved": 3,
+        "essaysPending": 8,
+        "essaysWithTbl": 3,
+        "essaysWithImg": 3,
+        "fileBytes": 117275
+      }
+    },
+    {
+      "id": "g7t2",
+      "name": "الصف الأول الإعدادي – الترم الثاني",
+      "counts": {
+        "groups": 4,
+        "units": 14,
+        "lessons": 35,
+        "laws": 60,
+        "examples": 69,
+        "models": 56,
+        "skills": 43,
+        "questions": 1055,
+        "questionsApproved": 1022,
+        "questionsPending": 33,
+        "questionsWithTbl": 0,
+        "questionsWithImg": 104,
+        "essays": 30,
+        "essaysApproved": 16,
+        "essaysPending": 14,
+        "essaysWithTbl": 0,
+        "essaysWithImg": 2,
+        "fileBytes": 702018
+      }
+    },
+    {
+      "id": "g8",
+      "name": "الصف الثاني الإعدادي",
+      "counts": {
+        "groups": 1,
+        "units": 4,
+        "lessons": 0,
+        "laws": 42,
+        "examples": 12,
+        "models": 16,
+        "skills": 16,
+        "questions": 111,
+        "questionsApproved": 81,
+        "questionsPending": 30,
+        "questionsWithTbl": 16,
+        "questionsWithImg": 26,
+        "essays": 10,
+        "essaysApproved": 8,
+        "essaysPending": 2,
+        "essaysWithTbl": 2,
+        "essaysWithImg": 5,
+        "fileBytes": 112157
+      }
+    },
+    {
+      "id": "g8t2",
+      "name": "الصف الثاني الإعدادي – الترم الثاني",
+      "counts": {
+        "groups": 4,
+        "units": 15,
+        "lessons": 44,
+        "laws": 82,
+        "examples": 72,
+        "models": 60,
+        "skills": 74,
+        "questions": 924,
+        "questionsApproved": 923,
+        "questionsPending": 1,
+        "questionsWithTbl": 0,
+        "questionsWithImg": 59,
+        "essays": 72,
+        "essaysApproved": 54,
+        "essaysPending": 18,
+        "essaysWithTbl": 0,
+        "essaysWithImg": 6,
+        "fileBytes": 657057
+      }
+    },
+    {
+      "id": "g9",
+      "name": "الصف الثالث الإعدادي",
+      "counts": {
+        "groups": 1,
+        "units": 4,
+        "lessons": 0,
+        "laws": 41,
+        "examples": 7,
+        "models": 16,
+        "skills": 10,
+        "questions": 288,
+        "questionsApproved": 209,
+        "questionsPending": 79,
+        "questionsWithTbl": 3,
+        "questionsWithImg": 18,
+        "essays": 16,
+        "essaysApproved": 12,
+        "essaysPending": 4,
+        "essaysWithTbl": 1,
+        "essaysWithImg": 2,
+        "fileBytes": 213080
+      }
+    },
+    {
+      "id": "g10t2",
+      "name": "الصف الأول الثانوي – الترم الثاني",
+      "counts": {
+        "groups": 5,
+        "units": 24,
+        "lessons": 80,
+        "laws": 156,
+        "examples": 106,
+        "models": 96,
+        "skills": 110,
+        "questions": 1511,
+        "questionsApproved": 1132,
+        "questionsPending": 379,
+        "questionsWithTbl": 0,
+        "questionsWithImg": 216,
+        "essays": 167,
+        "essaysApproved": 96,
+        "essaysPending": 71,
+        "essaysWithTbl": 0,
+        "essaysWithImg": 16,
+        "fileBytes": 1549344
+      }
+    },
+    {
+      "id": "g12",
+      "name": "الصف الثالث الثانوي - الإحصاء",
+      "counts": {
+        "groups": 5,
+        "units": 5,
+        "lessons": 16,
+        "laws": 35,
+        "examples": 0,
+        "models": 20,
+        "skills": 23,
+        "questions": 352,
+        "questionsApproved": 321,
+        "questionsPending": 31,
+        "questionsWithTbl": 54,
+        "questionsWithImg": 0,
+        "essays": 62,
+        "essaysApproved": 42,
+        "essaysPending": 20,
+        "essaysWithTbl": 3,
+        "essaysWithImg": 0,
+        "fileBytes": 389638
+      }
+    }
+  ],
+  "integrity": {
+    "failedQuestionsCount": 0,
+    "failedQuestions": [],
+    "failedEssaysCount": 0,
+    "failedEssays": [],
+    "missingMediaKeys": [],
+    "undecodableMediaKeys": [],
+    "unreferencedSourceImgsCount": 4,
+    "unreferencedSourceImgs": [
+      "teacher",
+      "g_mid",
+      "g8_x5_gE",
+      "g8_x5_gF"
+    ],
+    "calcKeys": [
+      "pearson",
+      "spearman",
+      "regress",
+      "stem",
+      "quart",
+      "grouped",
+      "prob2",
+      "disc",
+      "geom",
+      "binom",
+      "norm",
+      "ci"
+    ],
+    "katexTotal": 41753,
+    "katexPassed": 41750,
+    "katexFailedCount": 3,
+    "katexFailuresSample": [
+      {
+        "ctx": "z9q60:sol",
+        "raw": " فـ $D=C+$(3,4)$=$(1,4)",
+        "error": "KaTeX parse error: Can't use function '$' in math mode at position 4: فـ $̲D=C+$(3,4)$=$(1…"
+      },
+      {
+        "ctx": "z9q61:sol",
+        "raw": " فـ $D=C+$(-3,4)$=$(1,5)",
+        "error": "KaTeX parse error: Can't use function '$' in math mode at position 4: فـ $̲D=C+$(-3,4)$=$(…"
+      },
+      {
+        "ctx": "z9q62:sol",
+        "raw": " فـ $D=C+$(4,1)$=$(4,5)",
+        "error": "KaTeX parse error: Can't use function '$' in math mode at position 4: فـ $̲D=C+$(4,1)$=$(4…"
+      }
+    ]
+  },
+  "incompleteItems": [
+    {
+      "gradeId": "g7",
+      "type": "grade_no_nested_lessons",
+      "note": "يحتوي المصدر على قوانين وأمثلة ومهارات وأسئلة ومقاليات، بدون دروس تفصيلية متداخلة (lessons: 0)."
+    },
+    {
+      "gradeId": "g8",
+      "type": "grade_no_nested_lessons",
+      "note": "يحتوي المصدر على قوانين وأمثلة ومهارات وأسئلة ومقاليات، بدون دروس تفصيلية متداخلة (lessons: 0)."
+    },
+    {
+      "gradeId": "g9",
+      "unitId": "u3",
+      "type": "essay_empty_answer",
+      "id": "u3xb5"
+    },
+    {
+      "gradeId": "g9",
+      "type": "grade_no_nested_lessons",
+      "note": "يحتوي المصدر على قوانين وأمثلة ومهارات وأسئلة ومقاليات، بدون دروس تفصيلية متداخلة (lessons: 0)."
+    }
+  ]
+}

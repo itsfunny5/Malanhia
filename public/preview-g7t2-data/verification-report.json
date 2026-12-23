@@ -45,8 +45,8 @@
     "brokenSkillLinksCount": 0
   },
   "richContent": {
-    "uniqueReferencedImages": 47,
-    "extractedMediaAssets": 47,
+    "uniqueReferencedImages": 62,
+    "extractedMediaAssets": 62,
     "missingMediaKeys": [],
     "undecodableMediaKeys": [],
     "leakedBase64InJson": 0,
@@ -72,7 +72,7 @@
       "verification-report.json": 2056
     },
     "totalJsonBytes": 987833,
-    "totalAssetsBytes": 110495,
+    "totalAssetsBytes": 168178,
     "totalBundleBytes": 1098328
   }
 }

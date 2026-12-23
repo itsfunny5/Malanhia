@@ -49,9 +49,18 @@ export function normalizeLatex(raw: string): string {
     .replace(/\f(rac|orall)(?![a-zA-Z])/g, '\\f$1')
     .replace(/\b(egin|eta|ar)(?![a-zA-Z])/g, '\\b$1');
 
-  // 2) Collapse double-escaped command prefixes like \\angle -> \angle, \\circ -> \circ
-  //    (real bug found in g7t2 w14q22:sol). Keeps `\\` followed by space/newline intact.
-  expr = expr.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
+  // 2) Collapse double-escaped prefixes ONLY before known multi-letter LaTeX commands
+  //    (real bug found in g7t2 w14q22:sol). Preserves `\\` row breaks inside \begin{cases}
+  //    or matrices even when followed directly by a variable like `\\a_2`.
+  expr = expr.replace(
+    /\\\\(d?frac|sqrt|times|div|angle|triangle|circ|parallel|perp|cong|sim|neq|leq|geq|pm|mp|pi|text|left|right|overline|underline|cdot|approx|equiv|in|notin|subset|cup|cap|sum|prod|int|lim|sin|cos|tan|cot|sec|csc|log|ln|begin|end|theta|alpha|beta|gamma|delta|sigma|mu|rho|bar|hat|vec|quad|qquad|Rightarrow|Leftarrow|Leftrightarrow|implies|iff|square|cdots|ldots|vdots|ddots|mathbf|mathrm|mathbb|mathcal|big|Big|bigl|bigr|Bigl|Bigr|boxed|not|to|forall|exists|emptyset|infty|deg)(?![a-zA-Z])/g,
+    '\\$1'
+  );
+
+  // 3) Repair missing space after \in / \notin before line variable `l` (real bug in g8t2 x9_law_1)
+  expr = expr
+    .replace(/\\notinl(?![a-zA-Z])/g, '\\notin l')
+    .replace(/\\inl(?![a-zA-Z])/g, '\\in l');
 
   return expr.trim();
 }

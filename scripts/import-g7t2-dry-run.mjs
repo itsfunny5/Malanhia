@@ -191,6 +191,13 @@ const run = async () => {
       node.forEach((item) => scanNestedForImgKeys(item, kind, refId, acc));
       return acc;
     }
+    if (node.t === 'fig' && node.k) {
+      const figKey = String(node.k).trim();
+      if (figKey) {
+        acc.push(figKey);
+        registerMedia(figKey, kind, refId);
+      }
+    }
     for (const [k, v] of Object.entries(node)) {
       if (k === 'img' && v) {
         const keys = ensureArray(v);

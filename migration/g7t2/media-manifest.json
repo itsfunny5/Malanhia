@@ -61,6 +61,18 @@
     "usedByUnits": []
   },
   {
+    "key": "f_pool",
+    "assetPath": "assets/f_pool.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1340,
+    "sha256": "ea17e1f7e1544f0b5ed3e66fb31658a5b633eba964b5952d01358da390d6414a",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w9"
+    ]
+  },
+  {
     "key": "f_r3",
     "assetPath": "assets/f_r3.svg",
     "mimeType": "image/svg+xml",
@@ -82,7 +94,9 @@
       "w10q46"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w10"
+    ]
   },
   {
     "key": "f_t3",
@@ -94,7 +108,9 @@
       "w11q47"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w11"
+    ]
   },
   {
     "key": "f_t7",
@@ -118,7 +134,21 @@
     "usedByEssays": [
       "w9y2"
     ],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w9"
+    ]
+  },
+  {
+    "key": "f_tri",
+    "assetPath": "assets/f_tri.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2326,
+    "sha256": "2edc6bffebea1a8572fb436aecb63e8e7352937b24b591f7c5c189a8186ecdd9",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w9"
+    ]
   },
   {
     "key": "f_two",
@@ -192,7 +222,9 @@
       "w13q21"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_abef2",
@@ -219,7 +251,9 @@
       "w18q117"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w18"
+    ]
   },
   {
     "key": "g_c1",
@@ -231,7 +265,9 @@
       "w16q31"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w16"
+    ]
   },
   {
     "key": "g_c2",
@@ -243,7 +279,9 @@
       "w16q32"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w16"
+    ]
   },
   {
     "key": "g_c3",
@@ -255,7 +293,21 @@
       "w16q33"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w16"
+    ]
+  },
+  {
+    "key": "g_cbis",
+    "assetPath": "assets/g_cbis.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1329,
+    "sha256": "b48462e319be3abbc63204932b3e43c1a4444553f6cca9b02fad3ec700e0f32f",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w14"
+    ]
   },
   {
     "key": "g_cmed",
@@ -267,7 +319,9 @@
       "w14q51"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w14"
+    ]
   },
   {
     "key": "g_csas",
@@ -279,7 +333,21 @@
       "w14q44"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w14"
+    ]
+  },
+  {
+    "key": "g_cseg",
+    "assetPath": "assets/g_cseg.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 2202,
+    "sha256": "6cf9b7e6a804b5de3b0ba749da573625e0a49c8cac7e3e374acfb6b56f3892d1",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w14"
+    ]
   },
   {
     "key": "g_ctri",
@@ -291,7 +359,9 @@
       "w14q41"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w14"
+    ]
   },
   {
     "key": "g_grid6",
@@ -317,7 +387,21 @@
       "w18q82"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w17"
+    ]
+  },
+  {
+    "key": "g_midb",
+    "assetPath": "assets/g_midb.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1491,
+    "sha256": "141c8ae29c58aca42ed638f8edc29586420798f5df63cf996201dd6705d432de",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_polys",
@@ -346,7 +430,45 @@
       "w18q134"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w18"
+    ]
+  },
+  {
+    "key": "g_r180",
+    "assetPath": "assets/g_r180.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6477,
+    "sha256": "4d530c45673747e8780f7f9fe10122497c56e95692548bd6ac23145d4650f9e4",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
+    "key": "g_r90",
+    "assetPath": "assets/g_r90.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6474,
+    "sha256": "73943b5c88651eb301ea437f8e8c7e73e629289e51b890e33abb2aa5a5ff3dcc",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
+    "key": "g_rh",
+    "assetPath": "assets/g_rh.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1293,
+    "sha256": "91899a26b4c65a353b5c0bc3ab319fc7e198f524f490a8f33796cc4278a5a6cf",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_rh1",
@@ -359,6 +481,42 @@
     ],
     "usedByEssays": [],
     "usedByUnits": []
+  },
+  {
+    "key": "g_rm90",
+    "assetPath": "assets/g_rm90.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6478,
+    "sha256": "eb2042f9d590e4379c5f3c19f79f338cc87eabb3dd05ec5f46327994e838cee3",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
+    "key": "g_rx",
+    "assetPath": "assets/g_rx.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6478,
+    "sha256": "311eadad143962d9a8fc3c89b3b25d0e2d645f1cd80c174a6cee848b92a36bdf",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
+    "key": "g_ry",
+    "assetPath": "assets/g_ry.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6474,
+    "sha256": "7ffa5890b400e0a1fd5c4a086b73dfdc79e332159c24c557d38d14b28c3163e4",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
   },
   {
     "key": "g_spin5",
@@ -376,7 +534,9 @@
       "w18q107"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w18"
+    ]
   },
   {
     "key": "g_spin8",
@@ -405,6 +565,18 @@
     ],
     "usedByEssays": [],
     "usedByUnits": []
+  },
+  {
+    "key": "g_sq",
+    "assetPath": "assets/g_sq.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1079,
+    "sha256": "17f797e8659c239c82b4c963907da8ba3df0734d6253e655b669b2dc92264e03",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_sq6",
@@ -459,7 +631,9 @@
       "w18q120"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w18"
+    ]
   },
   {
     "key": "g_stem30",
@@ -521,7 +695,9 @@
       "w13q10"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_t62",
@@ -560,6 +736,30 @@
     "usedByUnits": []
   },
   {
+    "key": "g_tr_a",
+    "assetPath": "assets/g_tr_a.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6476,
+    "sha256": "d5a7c425073a870ac047dff07d272c270ea56aad97210cdfbf48ded597bb78ed",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
+    "key": "g_tr_b",
+    "assetPath": "assets/g_tr_b.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 6481,
+    "sha256": "9fa005ed9283beebd2080b2c98303f93632016d8a91e60e424b749d395ebc990",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w15"
+    ]
+  },
+  {
     "key": "g_tr1",
     "assetPath": "assets/g_tr1.svg",
     "mimeType": "image/svg+xml",
@@ -570,6 +770,18 @@
     ],
     "usedByEssays": [],
     "usedByUnits": []
+  },
+  {
+    "key": "g_trap",
+    "assetPath": "assets/g_trap.svg",
+    "mimeType": "image/svg+xml",
+    "bytes": 1285,
+    "sha256": "404f12a7f86ad6ece369322c104f33fce57e8a5c5c69fe1c3a3a6c93184c5371",
+    "usedByQuestions": [],
+    "usedByEssays": [],
+    "usedByUnits": [
+      "w13"
+    ]
   },
   {
     "key": "g_tree_cd",
@@ -606,7 +818,9 @@
       "w18q39"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w17"
+    ]
   },
   {
     "key": "g_treedig",
@@ -620,6 +834,8 @@
       "w17q70"
     ],
     "usedByEssays": [],
-    "usedByUnits": []
+    "usedByUnits": [
+      "w17"
+    ]
   }
 ]
